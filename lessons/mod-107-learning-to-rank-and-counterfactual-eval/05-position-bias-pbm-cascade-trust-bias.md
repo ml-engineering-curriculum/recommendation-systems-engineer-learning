@@ -114,10 +114,8 @@ A practical decision tree for a level-40 engineer deciding what to build:
 
 - **No position-bias correction at all.** Fine when (a) you are a cold-start system without exposure history, (b) the ranked list is small (≤ 5 items so propensities are near-equal), or (c) a downstream exploration policy (mod-108) is already breaking the feedback loop. Explicitly name this choice in the design doc — do not slide into it by default.
 - **PBM.** The 80/20 choice. Estimate `θ_k` (chapter 06), re-weight training examples by `1/θ_k`. Works even on surfaces where strict scan-order doesn't hold, because the independence assumption is wrong but the direction of the correction is right. This is where most teams land.
-- **Cascade / DBN / UBM.** The 95/5 choice when you have enough data to identify the per-position parameters and when the scan-order assumption is credible (classic web search, not infinite-scroll feeds). Pays an additional 1 – 3 % in off-policy evaluation accuracy over PBM.
+- **Cascade / DBN / UBM.** The 95/5 choice when you have enough data to identify the per-position parameters and when the scan-order assumption is credible (classic web search, not infinite-scroll feeds). Comparative click-model studies (e.g. Chuklin, Markov & de Rijke's *Click Models for Web Search* book) report that DBN / UBM fit click logs better than PBM in log-likelihood / perplexity; the downstream effect on off-policy evaluation accuracy is surface-dependent and usually modest.
 - **Trust-aware (Agarwal et al. 2019).** Reach for it when you have evidence of trust bias — e.g., the pure-PBM-corrected estimator systematically over-estimates high-position items vs. the ground truth from random-swap interventions (chapter 06).
-
-<!-- needs-research: The "1 – 3 %" and "trust bias evidence" numeric claims are directional; a reviewer wanting precision should cite the Agarwal 2019 paper's Section 5 experiments and the Chuklin / Serdyukov book on click models for the DBN / UBM comparisons. -->
 
 ## Summary
 

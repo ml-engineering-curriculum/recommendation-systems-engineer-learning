@@ -159,12 +159,7 @@ def mean_ndcg(qid, grades, scores, k):
 
 ### Published baselines to clear
 
-As a sanity check, *approximate* published numbers for LambdaMART on the standard benchmarks (treat these as targets, not pass/fail; exact numbers depend on preprocessing and library version):
-
-- MSLR-WEB10K, LambdaMART: NDCG@10 in the 0.44 – 0.48 range is typical.
-- Yahoo! LTR C14A, LambdaMART: NDCG@10 in the 0.78 – 0.80 range is typical.
-
-<!-- needs-research: lock the exact NDCG@10 figures from a canonical benchmark run (TF-Ranking 2019 or XGBoost documentation) once a reviewer wants a tighter pass/fail band rather than a typical-range. -->
+As a sanity check, published LambdaMART NDCG@10 numbers on MSLR-WEB10K and Yahoo! LTR (C14) are useful as rough targets rather than pass/fail bands — MSLR results in particular vary substantially (roughly mid-0.4s to mid-0.5s) across implementations, feature sets, and library versions, and Yahoo results typically land in the high 0.7s. Pull the exact figure from the benchmark run you want to match (e.g. the TF-Ranking repository's published baselines, or the LightGBM / XGBoost documentation) rather than from a single quoted number.
 
 If your first run is dramatically below the lower end of those ranges, check `group` first, then the learning-rate × num-leaves × num-trees interaction, then feature preprocessing (NaN handling, categorical encoding).
 

@@ -95,10 +95,8 @@ With the ablation discipline, empirically the neural ranker beats LambdaMART in:
 
 ### The two regimes where GBDT beats neural
 
-- **Pure tabular numeric features.** On MSLR-WEB10K, Yahoo! LTR, Istella — the public benchmarks — LambdaMART is at or near the top of the leaderboard. Neural rankers (TF-Ranking's DNN, DASALC, SetRank) reach comparable numbers but typically don't beat a well-tuned LambdaMART by a statistically-reliable margin. On tabular data at under ~1M queries, LambdaMART is the honest answer.
-- **Operational simplicity matters.** GBDTs serialise to a plaintext file, serve on CPU at single-digit microseconds per row, and have no PyTorch / TF version headache. Neural rankers need a serving stack that handles TF SavedModel / TorchScript / ONNX, with GPU or well-tuned CPU inference. For a surface where the quality delta is < 1 % NDCG, the operational tax of neural often isn't justified.
-
-<!-- needs-research: The numeric claim "LambdaMART is at or near the top of MSLR / Yahoo LTR leaderboards" is grounded in the TF-Ranking KDD 2019 paper and multiple subsequent benchmark papers. If a reviewer wants a hard pointer, cite the TF-Ranking paper's Table 3 and subsequent neural-LTR benchmark papers that reproduce the pattern. -->
+- **Pure tabular numeric features.** On MSLR-WEB10K, Yahoo! LTR, Istella — the public benchmarks — LambdaMART remains highly competitive. Neural rankers (TF-Ranking's DNN, DASALC, SetRank) reach comparable numbers but typically don't beat a well-tuned LambdaMART by a statistically-reliable margin; the [DASALC ICLR 2021 paper](https://openreview.net/forum?id=Ut1vF_q_vC) explicitly frames its result as *matching* LambdaMART on MSLR / Yahoo rather than exceeding it. On tabular data at under ~1M queries, LambdaMART is the honest answer.
+- **Operational simplicity matters.** GBDTs serialise to a plaintext file, serve on CPU at single-digit microseconds per row, and have no PyTorch / TF version headache. Neural rankers need a serving stack that handles TF SavedModel / TorchScript / ONNX, with GPU or well-tuned CPU inference. For a surface where the quality delta is small, the operational tax of neural often isn't justified.
 
 ## The modern frontier — DASALC, SetRank, and beyond
 

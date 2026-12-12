@@ -6,9 +6,7 @@ A/B tests are expensive. Running one requires a traffic slice (typically 5 – 5
 
 For recsys teams shipping dozens of candidate rankers per quarter, the A/B tax compounds: a 2 %-per-arm test on a surface serving 100 M daily users means 2 M users degraded for a week per test, and most candidates don't ship. The cost per *shipped* model is 3 – 10× the cost per tested model.
 
-The **offline launch gate** is the artefact that reduces this tax. It is a release checklist, grounded in off-policy evaluation, that candidates must clear before they get A/B traffic. Candidates that fail the gate are killed before they reach users; candidates that clear the gate enter A/B with high prior probability of actually shipping. A well-tuned gate drops the A/B kill rate from ~70 – 80 % (what a cold-launch pipeline looks like) to ~20 – 30 % (what a mature gate delivers), and reduces per-ship cost proportionally.
-
-<!-- needs-research: The 70-80% → 20-30% claim is directional; teams like Netflix, Pinterest, and LinkedIn have published variations of this pattern. Lock in a specific citation if a reviewer wants a hard number. -->
+The **offline launch gate** is the artefact that reduces this tax. It is a release checklist, grounded in off-policy evaluation, that candidates must clear before they get A/B traffic. Candidates that fail the gate are killed before they reach users; candidates that clear the gate enter A/B with high prior probability of actually shipping. A well-tuned gate materially reduces the A/B kill rate — a cold-launch pipeline will send many candidates that don't ship, while a mature gate filters most of them out before they consume traffic — and reduces per-ship cost proportionally.
 
 This chapter composes everything in the second half of the module into that gate. By the end of the chapter the engineer can author the gate for their own surface and run a candidate ranker through it.
 

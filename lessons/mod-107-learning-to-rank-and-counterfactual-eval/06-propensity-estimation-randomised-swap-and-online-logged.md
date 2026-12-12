@@ -97,9 +97,7 @@ Whatever estimator you use, **before trusting it in IPS-LTR**:
 - **Sanity-check monotonicity.** `θ_k` should be monotone decreasing in `k`, with the exact decay profile depending on surface type. Non-monotone estimates are almost always a bug.
 - **Compare RandPair and EM estimates against each other.** If you have access to a small intervention slice, run EM separately on the full log and compare `θ_k` from each method. Differences of 10 – 20 % are normal; differences of 2× are a sign that one of the two is identified wrong.
 - **Hold out an off-policy evaluation pass** (chapter 08). Compute DR / SNIPS estimates of a known-good baseline policy's performance under the estimated `θ_k`; compare to the baseline's actual production performance. Divergence > a few percent means the propensity estimates aren't sharp enough.
-- **Compare to published numbers.** For web search, `θ_k ≈ k^{−γ}` with `γ ∈ [0.6, 1.4]` depending on surface and user (Joachims 2007; Chapelle 2012). Recsys feeds are flatter; mobile infinite-scroll feeds are flatter still. If your estimated profile is radically outside published ranges, double-check before shipping.
-
-<!-- needs-research: Lock in the `γ ∈ [0.6, 1.4]` range with a specific citation (Chapelle & Zhang WWW 2009 is a common source) once a reviewer wants a hard pointer. -->
+- **Compare to published numbers.** For web search, the examination profile is well approximated by `θ_k ≈ k^{−γ}` with a moderate decay exponent — Joachims et al.'s *Unbiased Learning-to-Rank with Biased Feedback* (WSDM 2017) sweeps `γ ∈ {0.5, 1.0, 1.5, 2.0}` as a plausible empirical range, and the exact value depends on the surface and user population. Recsys feeds are flatter than web search; mobile infinite-scroll feeds are flatter still. If your estimated profile is radically outside published ranges, double-check before shipping.
 
 ## When you need the trust-bias parameters
 

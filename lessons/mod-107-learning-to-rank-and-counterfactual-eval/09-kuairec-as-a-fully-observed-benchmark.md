@@ -17,9 +17,7 @@ The dataset (Gao et al. CIKM 2022):
 - **Features** — user demographics, item category / tag metadata, timestamps of every interaction.
 - **Rich outcome signals** — watch-ratio (fraction of the video watched), click, like, comment, share. Not just a binary click.
 
-The "fully observed" property is what makes KuaiRec unique. On every other large-scale public recsys dataset (MovieLens, Amazon Reviews, Yahoo! Music R1 / R2, even the "random" test slice of Yahoo R3), the logged outcomes are partial — users see what the platform showed them. KuaiRec's small matrix has essentially full exposure on a small sub-population.
-
-<!-- needs-research: Exact "small matrix" dimensions (1 411 × 3 327 and ≥ 99 % density) are from the KuaiRec paper abstract and dataset site; lock in exact values once a reviewer wants deeper precision. -->
+The "fully observed" property is what makes KuaiRec unique. On every other large-scale public recsys dataset (MovieLens, Amazon Reviews, Yahoo! Music R1 / R2, even the "random" test slice of Yahoo R3), the logged outcomes are partial — users see what the platform showed them. KuaiRec's small matrix has essentially full exposure on a small sub-population. (The exact 99.6 % density — not 100 % — is because some users had blocked certain authors; see the [KuaiRec dataset site](https://kuairec.com/) and [Gao et al. 2022](https://arxiv.org/abs/2202.10842).)
 
 ## Why "fully observed" matters for OPE validation
 
@@ -91,7 +89,7 @@ A DR estimator with a shallow MLP as the reward model (trained on the down-sampl
 
 If you intentionally corrupt the known propensities (multiply them by a random factor per position), IPS / SNIPS degrade quickly; DR degrades more slowly because the direct-method term is unaffected. This is important for the pre-A/B launch gate: the biggest operational risk is a propensity-estimation bug, not a reward-model bug.
 
-<!-- needs-research: The three empirical claims above summarise the direction of the KuaiRec paper's validation experiments. Lock in exact numbers once a reviewer wants hard figures rather than directional claims. -->
+These three directional findings follow from the validation experiments in the [KuaiRec paper](https://arxiv.org/abs/2202.10842); the exact numeric magnitudes depend on the propensity model, reward-model, and subset of the small matrix you use.
 
 ## Other datasets with partial counterfactual structure
 
